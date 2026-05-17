@@ -1,0 +1,36 @@
+DNS:
+
+nano /etc/bind/named.conf.local:
+
+zone "teszt.hu" {
+    type master;
+    file "/etc/bind/db.teszt.hu";
+};
+
+zone "150.168.192.in-addr.arpa" {     (ip vissza, az utolso bitet lehagyva)
+    type master;
+    file "/etc/bind/db.150.168.192.in-addr.arpa"
+};
+
+zonafile alapstruktura:
+nano /etc/bind/db.teszt.hu:
+
+$TTL 604800
+@   IN  SOA     debianszerver.teszt.hu. root.teszt.hu. (
+                    1       ; Serial
+                    604800  ; Refresh
+                    86400   ; Retry
+                    2419200 ; Expire
+                    604800 ) ; Negative Cache TTL
+
+@       IN  NS      debianszerver.teszt.hu.
+debianszerver   IN  A   192.168.150.4
+winszerver      IN  A   192.168.150.1
+www             IN  CNAME   winszerver.teszt.hu.
+
+
+A www a webkiszolgálóra mutat, a tobbi szerver ip
+
+nano /etc/resolv.conf: nameservert atirni
+
+
